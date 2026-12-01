@@ -14,7 +14,4 @@ public class AuthOptions
 
     [Required]
     public string Issuer {get; set;} = string.Empty;
-
-    [Required]
-    public List<string> ApiScopes {get; set;} = [];
 }

@@ -25,6 +25,10 @@ builder.Services.ConfigureOptions<JwtBearerOptionsSetup>();
 builder.Services.AddAuthentication().AddJwtBearer();
 builder.Services.AddAuthorizationBuilder();
 
+builder.Services.AddOptions<ScalarAuthOptions>()
+                .Bind(builder.Configuration.GetSection(ScalarAuthOptions.SectionName))
+                .ValidateDataAnnotations()
+                .ValidateOnStart();
 builder.AddScalarApi();
 builder.AddShoppingListCors();
 

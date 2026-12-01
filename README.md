@@ -22,8 +22,7 @@ Append `AspireBackend.Api/appsettings.json` with
 "Auth": {
     "Authority": "https://login.microsoftonline.com/<tenant-id>/v2.0",
     "Audience": "<api-app-id>",
-    "Issuer": "https://sts.windows.net/<tenant-id>/",
-    "ApiScopes": ["api://<api-app-id>/shoppinglist_api.all"]
+    "Issuer": "https://sts.windows.net/<tenant-id>/"
 },
 ```
 
@@ -32,7 +31,8 @@ Append `apphost.settings.json` with
 "Scalar": {
     "ClientId": "<client-app-id>",
     "AuthorizationUrl": "https://login.microsoftonline.com/<tenant-id>/oauth2/v2.0/authorize",
-    "TokenUrl": "https://login.microsoftonline.com/<tenant-id>/oauth2/v2.0/token"
+    "TokenUrl": "https://login.microsoftonline.com/<tenant-id>/oauth2/v2.0/token",
+    "ApiScopes": ["api://<api-app-id>/shoppinglist_api.all"]
 }
 ```
 

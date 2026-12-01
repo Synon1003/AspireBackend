@@ -24,13 +24,15 @@ var blobs = builder.AddAzureStorage("storage")
     })
     .AddBlobs("picturestore");
 
+
 var api = builder.AddDotnetProject("api", "./AspireBackend.Api/")
     .WithReference(shoppingListDb)
     .WaitFor(shoppingListDb)
     .WithReference(blobs)
-    .WithEnvironment("SCALAR_CLIENTID", builder.Configuration["Scalar:ClientId"])
-    .WithEnvironment("SCALAR_AUTHORIZATIONURL", builder.Configuration["Scalar:AuthorizationUrl"])
-    .WithEnvironment("SCALAR_TOKENURL", builder.Configuration["Scalar:TokenUrl"])
+    .WithEnvironment("Scalar__ClientId", builder.Configuration["Scalar:ClientId"])
+    .WithEnvironment("Scalar__AuthorizationUrl", builder.Configuration["Scalar:AuthorizationUrl"])
+    .WithEnvironment("Scalar__TokenUrl", builder.Configuration["Scalar:TokenUrl"])
+    .WithEnvironment("Scalar__ApiScopes__0", builder.Configuration["Scalar:ApiScopes:0"])
     .WithUrls(context =>
     {
         context.Urls.Add(new()

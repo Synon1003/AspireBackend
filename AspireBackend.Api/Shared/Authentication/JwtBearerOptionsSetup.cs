@@ -17,7 +17,6 @@ public class JwtBearerOptionsSetup(IOptions<AuthOptions> authOptions): IConfigur
     public void Configure(JwtBearerOptions options)
     {
         options.Authority = authOptions.Value.Authority;
-        //options.Audience = authOptions.Value.Audience;
         options.MapInboundClaims = false;
         options.RequireHttpsMetadata = false;
         options.TokenValidationParameters = new TokenValidationParameters
